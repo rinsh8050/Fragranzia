@@ -26,11 +26,29 @@ const notify = () => toast.success('Order Placed.', {
 });
 
 
+const loadRazorpayScript = () => {
+    return new Promise((resolve) => {
+        if (window.Razorpay) {
+            resolve(true);
+            return;
+        }
+
+        const script = document.createElement("script");
+        script.src = "https://checkout.razorpay.com/v1/checkout.js";
+        script.onload = () => {
+            resolve(true);
+        };
+        script.onerror = () => {
+            resolve(false);
+        };
+        document.body.appendChild(script);
+    });
+};
+
 
 const Payment2 = () => {
     const navigate = useNavigate();
-   
-    const { getAddress, createOrder } = UserService();
+   const { getAddress, createOrder, verifyPayment, cancelUnpaidOrder } = UserService();
     const { fetchProduct, productlist } = useProduct();
     const { cart, increaseQty, decreaseQty,clearCart } = useCart();
     const [selectedType, setSelectedType] = useState("Home");
@@ -109,6 +127,73 @@ const handleType = (type) => {
         0
     );
 
+        const finishOrder = () => {
+        notify();
+        setShowSuccess(true);
+        clearCart();
+    };
+
+    const handlePayment = async (razorpayOrder, key, orderId) => {
+        try {
+            const isScriptLoaded = await loadRazorpayScript();
+            if (!isScriptLoaded) {
+                await cancelUnpaidOrder(orderId);
+                alert("Failed to load Razorpay SDK. Please check your internet connection.");
+                return;
+            }
+
+            let paid = false;
+
+            const options = {
+                key,
+                amount: razorpayOrder.amount,
+                currency: "INR",
+                name: "Fragranzia",
+                description: "Order payment",
+                order_id: razorpayOrder.id,
+
+                handler: async function (response) {
+                    paid = true;
+                    try {
+                        await verifyPayment({
+                            orderId,
+                            razorpay_order_id: response.razorpay_order_id,
+                            razorpay_payment_id: response.razorpay_payment_id,
+                            razorpay_signature: response.razorpay_signature,
+                        });
+                        finishOrder();
+                    } catch (error) {
+                        console.log(error);
+                        alert("Payment Failed!");
+                    }
+                },
+
+                prefill: {
+                    name: selectedAddress?.fullName,
+                    contact: selectedAddress?.phone,
+                },
+
+                modal: {
+                    ondismiss: async () => {
+                        if (paid) return;
+                        try {
+                            await cancelUnpaidOrder(orderId);
+                        } catch (e) {
+                            console.log(e);
+                        }
+                    },
+                },
+
+                theme: { color: "#03344e" },
+            };
+
+            const rzp1 = new window.Razorpay(options);
+            rzp1.open();
+        } catch (error) {
+            console.error("Payment Error:", error);
+        }
+    };
+
     const handlePayNow = async () => {
     try {
 
@@ -124,17 +209,21 @@ const handleType = (type) => {
 
         const res = await createOrder(orderData);
 
-        console.log(res.data);
-        
-       
-        
-        notify();
-        setShowSuccess(true);
-         clearCart();
+                const response = res.data;
+
+        if (response?.success) {
+            if (response?.razorpayOrder) {
+                console.log("Razorpay Order =========  ", response.razorpayOrder);
+                handlePayment(response.razorpayOrder, response.key, response.order._id);
+            } else {
+                console.log("COD Order =========  ", response);
+                finishOrder();
+            }
+        }
 
     } catch (err) {
         console.log(err);
-        alert("out of stock");
+        alert(err.response?.data?.message || "Something went wrong");
     }
 };
 
@@ -270,7 +359,7 @@ const handleType = (type) => {
                 <div className="pyright">
                     <div className="py4"><h3>Price Details</h3>
                         <div className="py4a">
-                            <p>Price ({totalItems.quantity} item) <span className="py4sp1">Rs {dtotal}</span> <span className="py4sp2">Rs {ftotal}</span></p>
+                            <p>Price ({totalItems} item) <span className="py4sp1">Rs {dtotal}</span> <span className="py4sp2">Rs {ftotal}</span></p>
                             <p>Discount (10%) <span className="py4sp3">Rs {discount}</span></p>
                             <p>Deliveery Charge <span>Free Delivery</span></p>
                         </div>

@@ -1,6 +1,6 @@
 import { Navigate, Outlet } from "react-router-dom";
 import AdminLayout from "../layout/AdminLayout";
-import useAuth from "../../hooks/useAuth";
+import { useAuth } from "../../contexts/AuthContext";
 
 const AdminProtectedRoute = () => {
   const { auth, loading } = useAuth();

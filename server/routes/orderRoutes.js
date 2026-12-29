@@ -8,7 +8,9 @@ const {
   getSingleOrder,
   updateOrderItemStatus,
   cancelOrderItem,
-  returnOrderItem
+  returnOrderItem,
+  verifyPayment,
+  cancelUnpaidOrder
 } = require("../controllers/orderController");
 
 const router = express.Router();
@@ -45,4 +47,6 @@ router.put(
   returnOrderItem
 );
 
+router.post("/verify-payment", checkAuth, verifyPayment);
+router.post("/cancel-unpaid", checkAuth, cancelUnpaidOrder);
 module.exports = router;

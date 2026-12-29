@@ -8,7 +8,7 @@ const {
   getAllUsers,
   toggleUserBlock,
   getSingleUser
-} = require("../controllers/userController");
+} = require("../Controllers/userController");
 const router = express.Router();
 
 router.post("/register",register);

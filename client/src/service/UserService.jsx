@@ -112,6 +112,16 @@ const createOrder = (data) => {
     return axiosPrivate.post("/orders", data);
 };
 
+const verifyPayment = async (data) => {
+    const response = await axiosPrivate.post("/orders/verify-payment", data);
+    return response;
+};
+
+const cancelUnpaidOrder = async (orderId) => {
+    const response = await axiosPrivate.post("/orders/cancel-unpaid", { orderId });
+    return response;
+};
+
 const getOrders = async () => {
     const response = await axiosPrivate.get("/orders/my-orders");
     return response;
@@ -151,6 +161,8 @@ return {
   getAddress,
   putAddress,
   createOrder,
+  verifyPayment,
+  cancelUnpaidOrder,
   getOrders,
   getAllOrders,
   getAllUsers

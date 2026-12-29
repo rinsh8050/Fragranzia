@@ -58,6 +58,9 @@ returnNotes: {
 
         // Razorpay & Shiprocket Fields
         razorpay_order_id: { type: String },
+        razorpayOrderId: { type: String },
+        razorpayPaymentId: { type: String },
+        razorpaySignature: { type: String },
         shipment_id: { type: String }, // Shiprocket Shipment ID
         awb_code: { type: String }, // Tracking Number
         courier_name: { type: String }, // Courier Partner

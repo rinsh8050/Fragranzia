@@ -41,7 +41,7 @@ let login = async (req, res) => {
     image: user.image || "",
   });
 };
-
+                                        
 let home = (req, res) => {
  
   User.findById(req.userId)
