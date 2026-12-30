@@ -1,5 +1,5 @@
 const express = require("express");
-const {createProduct, getProducts,updateProduct,getUserProduct} = require("../controllers/taskControllers");
+const {createProduct, getProducts,updateProduct,getUserProduct} = require("../Controllers/taskControllers");
 const upload = require("../middleware/upload");
 const isAdmin = require("../middleware/isAdmin");
 const checkAuth = require("../middleware/authMiddleware");
