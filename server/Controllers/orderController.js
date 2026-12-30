@@ -1,6 +1,6 @@
 const { Order } = require("../Models/Order");
-const Product = require("../models/Product");
-const Address = require("../models/Address");
+const Product = require("../Models/Product");
+const Address = require("../Models/Address");
 const razorpay = require("../utils/razorpay");
 
 
