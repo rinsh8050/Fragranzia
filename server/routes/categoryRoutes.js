@@ -1,5 +1,5 @@
 const express = require("express");
-const {createCategory, getCategory,updateCategory,getUserCategory} = require("../controllers/taskControllers");
+const {createCategory, getCategory,updateCategory,getUserCategory} = require("../Controllers/taskControllers");
 
 const router = express.Router();
 

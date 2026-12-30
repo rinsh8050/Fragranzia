@@ -3,7 +3,7 @@ const express = require("express");
 const checkAuth = require("../middleware/authMiddleware");
 const isAdmin = require("../middleware/isAdmin");
 const { register, home, login, updateCart, getCart, getWishlist,saveWishlist , updateProfile,
-  getProfile,addAddress,getAddress,updateAddress} = require("../controllers/authController");
+  getProfile,addAddress,getAddress,updateAddress} = require("../Controllers/authController");
 const {
   getAllUsers,
   toggleUserBlock,

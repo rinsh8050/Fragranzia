@@ -11,7 +11,7 @@ const {
   returnOrderItem,
   verifyPayment,
   cancelUnpaidOrder
-} = require("../controllers/orderController");
+} = require("../Controllers/orderController");
 
 const router = express.Router();
 
