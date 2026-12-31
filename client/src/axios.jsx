@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const apiUrl = "http://localhost:5000";
+const apiUrl = "https://fragranzia-j6zg.onrender.com";
 
 export const BASE_URL = apiUrl;
 export const MEDIA_URL = "";
